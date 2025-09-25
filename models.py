@@ -1,22 +1,21 @@
-from sqlalchemy import (Column, DateTime, Integer, String, create_engine, func,)
-from sqlalchemy.ext.declarative import declarative_base
-from sqlalchemy.orm import sessionmaker
+from flask_sqlalchemy import SQLAlchemy
+from datetime import datetime
+
+db = SQLAlchemy()
 
 
-PG_DSN = 'postgresql://POSTGRES_USER:POSTGRES_PASSWORD@localhost:5432/POSTGRES_DB'
-engine = create_engine(PG_DSN)
-Base = declarative_base()
-Session = sessionmaker(bind=engine)
+class Advertisement(db.Model):
+    id = db.Column(db.Integer, primary_key=True)
+    title = db.Column(db.String(200), nullable=False)  # Увеличил длину
+    description = db.Column(db.Text, nullable=False)
+    date = db.Column(db.DateTime, default=datetime.utcnow)
+    owner = db.Column(db.String(100), nullable=False)  # Увеличил длину
 
-
-class AdModel(Base):
-    __tablename__ = 'advertisements'
-
-    id = Column(Integer, primary_key=True)
-    title = Column(String, index=True, nullable=False)
-    description = Column(String, nullable=False)
-    created_at = Column(DateTime, server_default=func.now())
-    owner = Column(String(255), index=True, nullable=False)
-
-
-Base.metadata.create_all(engine)
+    def to_dict(self):
+        return {
+            'id': self.id,
+            'title': self.title,
+            'description': self.description,
+            'date': self.date.isoformat(),
+            'owner': self.owner
+        }

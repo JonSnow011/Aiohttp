@@ -1,6 +1,6 @@
 import requests
 
-HOST = 'http://127.0.0.1:8000'
+HOST = 'http://127.0.0.1:5000'  # Исправлено с 8000 на 5000
 
 
 def post():
@@ -14,10 +14,24 @@ def post():
 
 
 def get():
-    response = requests.get(f'{HOST}/advertisement/1')
+    response = requests.get(f'{HOST}/advertisements/1')  # Исправлено advertisement на advertisements
     print(response.json())
 
 
 def delete():
     response = requests.delete(f'{HOST}/advertisements/1')
     print(response.json())
+
+
+# Добавьте вызов функций для тестирования
+if __name__ == '__main__':
+    print("Testing API...")
+
+    print("\n1. Creating advertisement:")
+    post()
+
+    print("\n2. Getting advertisement:")
+    get()
+
+    print("\n3. Deleting advertisement:")
+    delete()
